@@ -14,6 +14,7 @@ let score = 0;
 /** Text to display for the title and ending */
 let titleString = "free-Dom Demo";
 let endingString = "you lose";
+let winString = "You Win!";
 
 //We start by the title
 let state = "title";
@@ -34,6 +35,8 @@ let creature = {
   size: 80,
   canMove: true,
   lerp: 0.1,
+  independent: false,
+  velocity: 2,
 
   //Tails
   x: 60,
@@ -82,6 +85,7 @@ function createObstacle() {
     width: random(100, 200),
     height: random(100, 300),
     velocity: -4,
+    active: true,
   };
   // if (random() < 0.5) {
   //   obstacle.width = 200;
@@ -99,8 +103,11 @@ function draw() {
     gameplay();
   } else if (state === "ending") {
     ending();
+  } else if (state === "win") {
+    win();
   }
 }
+
 function titlePresentation() {
   background("#D8BFD8");
 
@@ -135,11 +142,13 @@ function gameplay() {
   moveCreature();
 
   for (let obstacle of obstacles) {
-    moveObstacle(obstacle);
-    drawObstacle(obstacle);
+    if (obstacle.active === true) {
+      moveObstacle(obstacle);
+      drawObstacle(obstacle);
 
-    if (checkCollision(obstacle) === true) {
-      state = "ending";
+      if (checkCollision(obstacle) === true) {
+        state = "ending";
+      }
     }
   }
 
@@ -154,13 +163,24 @@ function gameplay() {
 function moveCreature() {
   if (creature.canMove === true) {
     if (random(1, 100) < 2) {
-      creature.lerp = random(0.002, 0.15);
+      if (creature.independent === false) {
+        creature.independent = true;
+      } else if (creature.independent === true) {
+        creature.independent = false;
+      }
     }
+    if (creature.independent === false) {
+      if (random(1, 100) < 2) {
+        creature.lerp = random(0.002, 0.15);
+      }
 
-    creature.x = lerp(creature.x, rope.x, creature.lerp);
-    creature.y = lerp(creature.y, rope.y, creature.lerp);
-    creature.x += random(-1, 1);
-    creature.y += random(-1, 1);
+      creature.x = lerp(creature.x, rope.x, creature.lerp);
+      creature.y = lerp(creature.y, rope.y, creature.lerp);
+      creature.x += random(-1, 1);
+      creature.y += random(-1, 1);
+    } else if (creature.independent === true) {
+      creature.x += creature.velocity;
+    }
   }
 }
 
@@ -174,16 +194,28 @@ function moveObstacle(obstacle) {
       if (score < 15) {
         score += 1;
       }
+      if (
+        score === 3 ||
+        score === 6 ||
+        score === 9 ||
+        score === 12 ||
+        score === 15
+      ) {
+        obstacle.active = false;
+      } else {
+        let rightEdge = width;
 
-      let rightEdge = width;
-
-      for (let otherObstacle of obstacles) {
-        if (otherObstacle.x + otherObstacle.width > rightEdge) {
-          rightEdge = otherObstacle.x + otherObstacle.width;
+        for (let otherObstacle of obstacles) {
+          if (
+            otherObstacle.active === true &&
+            otherObstacle.x + otherObstacle.width > rightEdge
+          ) {
+            rightEdge = otherObstacle.x + otherObstacle.width;
+          }
         }
+        obstacle.x = rightEdge + random(150, 250);
+        obstacle.y = random(0, height - obstacle.height);
       }
-      obstacle.x = rightEdge + random(150, 250);
-      obstacle.y = random(0, height - obstacle.height);
     }
   }
 }
@@ -271,6 +303,24 @@ function ending() {
   pop();
 }
 
+function win() {
+  background("#ff00ff");
+  push();
+  fill("#ffff");
+  text(winString, width / 2, height / 2);
+
+  push();
+  fill(0);
+  noStroke();
+  circle(450, 350, 100);
+  pop();
+
+  push();
+  fill("#D8BFD8");
+  text("level 4", 450, 350);
+  pop();
+}
+
 function resetGame() {
   push();
   fill(255);
@@ -309,5 +359,8 @@ function mousePressed() {
     }
   } else if (state === "ending") {
     resetGame();
+  } else {
+    state = "win";
+    window.open("LEVEL_4.html");
   }
 }
