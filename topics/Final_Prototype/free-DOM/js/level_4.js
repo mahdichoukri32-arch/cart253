@@ -7,10 +7,6 @@
 
 "use strict";
 
-//Score
-
-let score = 0;
-
 /** Text to display for the title and ending */
 let titleString = "free-Dom Demo";
 let endingString = "you lose";
@@ -18,10 +14,6 @@ let winString = "You Win!";
 
 //We start by the title
 let state = "title";
-
-//Obstacles multiplication
-
-let obstacles = [];
 
 //Tails
 let tails = [];
@@ -63,36 +55,9 @@ let rope = {
 function setup() {
   createCanvas(900, 500);
 
-  //Obstacles
-  for (let i = 0; i < 5; i++) {
-    let obstacle = createObstacle();
-    obstacle.x = 300 + i * 350;
-    obstacles.push(obstacle);
-  }
-
   //Text settings
   textSize(32);
   textAlign(CENTER, CENTER);
-}
-
-//Create many obstacles
-
-function createObstacle() {
-  let obstacle = {
-    color: "#9932CC",
-    x: random(300, width),
-    y: random(0, height - 200),
-    width: random(100, 200),
-    height: random(100, 300),
-    velocity: -4,
-    active: true,
-  };
-  // if (random() < 0.5) {
-  //   obstacle.width = 200;
-  //   obstacle.height = 50;
-  //   obstacle.y = random(0, height - obstacle.height);
-  // }
-  return obstacle;
 }
 
 function draw() {
@@ -140,85 +105,22 @@ function gameplay() {
   rope.y = constrain(mouseY, creature.size / 2, height - creature.size / 2);
 
   moveCreature();
-
-  for (let obstacle of obstacles) {
-    if (obstacle.active === true) {
-      moveObstacle(obstacle);
-      drawObstacle(obstacle);
-
-      if (checkCollision(obstacle) === true) {
-        state = "ending";
-      }
-    }
+  if (mouseIsPressed === true) {
+    drawRope();
   }
-
-  drawRope();
   drawCreature();
-  drawProgressBar();
-  if (score === 15) {
-    drawScore();
-  }
 }
 
 // The creature move along the rope
 
 function moveCreature() {
-  if (creature.canMove === true) {
-    if (random(1, 100) < 2) {
-      if (creature.independent === false) {
-        creature.independent = true;
-      } else if (creature.independent === true) {
-        creature.independent = false;
-      }
-    }
-    if (creature.independent === false) {
-      if (random(1, 100) < 2) {
-        creature.lerp = random(0.002, 0.15);
-      }
-
-      creature.x = lerp(creature.x, rope.x, creature.lerp);
-      creature.y = lerp(creature.y, rope.y, creature.lerp);
-      creature.x += random(-1, 1);
-      creature.y += random(-1, 1);
-    } else if (creature.independent === true) {
-      creature.x += creature.velocity;
-    }
-  }
-}
-
-// The obstacle are moving back and fourth as soon as they touch the screen
-
-function moveObstacle(obstacle) {
-  if (creature.canMove === true) {
-    obstacle.x += obstacle.velocity;
-
-    if (obstacle.x <= -obstacle.width) {
-      if (score < 15) {
-        score += 1;
-      }
-      if (
-        score === 3 ||
-        score === 6 ||
-        score === 9 ||
-        score === 12 ||
-        score === 15
-      ) {
-        obstacle.active = false;
-      } else {
-        let rightEdge = width;
-
-        for (let otherObstacle of obstacles) {
-          if (
-            otherObstacle.active === true &&
-            otherObstacle.x + otherObstacle.width > rightEdge
-          ) {
-            rightEdge = otherObstacle.x + otherObstacle.width;
-          }
-        }
-        obstacle.x = rightEdge + random(150, 250);
-        obstacle.y = random(0, height - obstacle.height);
-      }
-    }
+  if (mouseIsPressed === true) {
+    creature.x = lerp(creature.x, rope.x, creature.lerp);
+    creature.y = lerp(creature.y, rope.y, creature.lerp);
+    creature.x += random(-1, 1);
+    creature.y += random(-1, 1);
+  } else {
+    creature.x += creature.velocity;
   }
 }
 
@@ -242,59 +144,6 @@ function drawRope() {
   strokeWeight(2);
   line(creature.x, creature.y, rope.x, rope.y);
   pop();
-}
-
-//The Obstacle that you have to avoid
-
-function drawObstacle(obstacle) {
-  push();
-  fill(obstacle.color);
-  noStroke();
-  rect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
-  pop();
-}
-
-// Progress Bar
-
-function drawProgressBar() {
-  let progress = constrain(score / 15, 0, 1);
-
-  push();
-  fill("#6A5ACD");
-  noStroke();
-  rect(30, 45, 300, 15);
-  pop();
-
-  push();
-  fill("#483D8B");
-  noStroke();
-  rect(30, 45, 300 * progress, 15);
-  pop();
-}
-
-//Score - Numbers
-function drawScore() {
-  push();
-  fill(255);
-  textSize(15);
-  textAlign(RIGHT, CENTER);
-  text("Score: " + score, 870, 52.5);
-  pop();
-}
-
-// How to detect a collision
-
-function checkCollision(obstacle) {
-  let radius = creature.size / 2;
-
-  if (
-    creature.x + radius >= obstacle.x &&
-    creature.x - radius <= obstacle.x + obstacle.width &&
-    creature.y + radius >= obstacle.y &&
-    creature.y - radius <= obstacle.y + obstacle.height
-  ) {
-    return true;
-  }
 }
 
 function ending() {
@@ -337,20 +186,6 @@ function resetGame() {
   creature.independent = false;
   creature.lerp = 0.1;
 
-  //Score
-
-  score = 0;
-
-  //Obstacle
-
-  obstacles = [];
-
-  for (let i = 0; i < 5; i++) {
-    let obstacle = createObstacle();
-    obstacle.x = 300 + i * 350;
-    obstacles.push(obstacle);
-  }
-
   /** Title apppartion  */
   state = "title";
 }
@@ -362,9 +197,5 @@ function mousePressed() {
     if (d < 30) {
       state = "gameplay";
     }
-  } else if (state === "ending") {
-    resetGame();
-  } else {
-    state = "win";
   }
 }
