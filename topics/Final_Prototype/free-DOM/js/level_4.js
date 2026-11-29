@@ -9,14 +9,15 @@
 
 /** Text to display for the title and ending */
 let titleString = "free-Dom Demo";
-let endingString = "you lose";
-let winString = "You Win!";
+let keptString = "You held on for too long";
+let freeString = "You let go.";
 
 //We start by the title
 let state = "title";
 
-//Tails
-let tails = [];
+//Tension
+
+let tension = 0;
 
 /** Your steed */
 
@@ -28,7 +29,7 @@ let creature = {
   canMove: true,
   lerp: 0.1,
   independent: false,
-  velocity: 2,
+  velocity: 4,
 
   //Tails
   x: 60,
@@ -66,10 +67,10 @@ function draw() {
     titlePresentation();
   } else if (state === "gameplay") {
     gameplay();
-  } else if (state === "ending") {
-    ending();
-  } else if (state === "win") {
-    win();
+  } else if (state === "kept") {
+    kept();
+  } else if (state === "free") {
+    free();
   }
 }
 
@@ -93,6 +94,31 @@ function titlePresentation() {
   fill("#ffff");
   text(titleString, width / 2, height / 2);
   pop();
+
+  push();
+  fill(255);
+  textSize(20);
+  text("Level 4", width / 2, height / 2 + 40);
+  pop();
+
+  push();
+  fill("#ae3ab6");
+  textSize(16);
+  text("Your creature is no longer the same.", width / 2, height / 2 + 90);
+  text(
+    "Hold down your mourse button to kept control, or release it to let the creature follow its own path.",
+    width / 2,
+    height / 2 + 120,
+  );
+  pop();
+
+  push();
+  fill("#4B0082");
+  textSize(18);
+  stroke();
+  strokeWeight(BOLD);
+  text("The choice is yours", width / 2, height / 2 + 180);
+  pop();
 }
 
 /**
@@ -115,12 +141,30 @@ function gameplay() {
 
 function moveCreature() {
   if (mouseIsPressed === true) {
+    tension += 1;
     creature.x = lerp(creature.x, rope.x, creature.lerp);
     creature.y = lerp(creature.y, rope.y, creature.lerp);
-    creature.x += random(-1, 1);
-    creature.y += random(-1, 1);
+    if (tension < 100) {
+      creature.x += random(-1, 1);
+      creature.y += random(-1, 1);
+    } else if (tension < 200) {
+      creature.x += random(-3, 3);
+      creature.y += random(-3, 3);
+    } else {
+      creature.x += random(-6, 6);
+      creature.y += random(-6, 6);
+    }
   } else {
     creature.x += creature.velocity;
+    tension -= 1;
+  }
+  tension = constrain(tension, 0, 300);
+  if (tension === 300) {
+    state = "kept";
+  } else if (mouseIsPressed === false) {
+    if (creature.x >= width + creature.size / 2) {
+      state = "free";
+    }
   }
 }
 
@@ -146,30 +190,35 @@ function drawRope() {
   pop();
 }
 
-function ending() {
+function kept() {
   background("#800080");
   push();
   fill("#ffff");
-  text(endingString, width / 2, height / 2);
+  text(keptString, width / 2, height / 2);
+  pop();
+
+  push();
+  fill(255);
+  textSize(20);
+  text("Not everyone needs to be controlled.", width / 2, height / 2 + 40);
   pop();
 }
 
-function win() {
+function free() {
   background("#ff00ff");
   push();
   fill("#ffff");
-  text(winString, width / 2, height / 2);
+  text(freeString, width / 2, height / 2);
   pop();
 
   push();
-  fill(0);
-  noStroke();
-  circle(450, 350, 100);
-  pop();
-
-  push();
-  fill("#D8BFD8");
-  text("level 4", 450, 350);
+  fill(255);
+  textSize(20);
+  text(
+    "Sometimes, letting go is the best way to care.",
+    width / 2,
+    height / 2 + 40,
+  );
   pop();
 }
 
@@ -185,6 +234,7 @@ function resetGame() {
   creature.y = 450;
   creature.independent = false;
   creature.lerp = 0.1;
+  tension = 0;
 
   /** Title apppartion  */
   state = "title";
@@ -197,5 +247,7 @@ function mousePressed() {
     if (d < 30) {
       state = "gameplay";
     }
+  } else if (state === "kept" || state === "win") {
+    resetGame();
   }
 }

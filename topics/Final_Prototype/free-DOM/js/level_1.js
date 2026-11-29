@@ -123,6 +123,27 @@ function titlePresentation() {
   fill("#ffff");
   text(titleString, width / 2, height / 2);
   pop();
+
+  push();
+  fill(255);
+  textSize(20);
+  text("Level 1", width / 2, height / 2 + 40);
+  pop();
+
+  push();
+  fill("#ae3ab6");
+  textSize(16);
+  text(
+    "Your are responsible for a little creature.",
+    width / 2,
+    height / 2 + 90,
+  );
+  text(
+    "Use your mouse as a rope to guide it and protect it from obstacles",
+    width / 2,
+    height / 2 + 120,
+  );
+  pop();
 }
 
 /**

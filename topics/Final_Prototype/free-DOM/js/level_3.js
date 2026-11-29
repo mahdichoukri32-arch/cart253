@@ -82,9 +82,9 @@ function createObstacle() {
     color: "#9932CC",
     x: random(300, width),
     y: random(0, height - 200),
-    width: random(100, 200),
-    height: random(100, 300),
-    velocity: -4,
+    width: random(80, 150),
+    height: random(80, 180),
+    velocity: -3,
     active: true,
   };
   // if (random() < 0.5) {
@@ -127,6 +127,12 @@ function titlePresentation() {
   push();
   fill("#ffff");
   text(titleString, width / 2, height / 2);
+  pop();
+
+  push();
+  fill(255);
+  textSize(20);
+  text("Level 3", width / 2, height / 2 + 40);
   pop();
 }
 
@@ -174,7 +180,7 @@ function moveCreature() {
     }
     if (creature.independent === false) {
       if (random(1, 100) < 2) {
-        creature.lerp = random(0.002, 0.15);
+        creature.lerp = random(0.05, 0.15);
       }
 
       creature.x = lerp(creature.x, rope.x, creature.lerp);

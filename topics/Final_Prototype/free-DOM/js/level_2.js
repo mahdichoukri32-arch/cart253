@@ -125,6 +125,12 @@ function titlePresentation() {
   fill("#ffff");
   text(titleString, width / 2, height / 2);
   pop();
+
+  push();
+  fill(255);
+  textSize(20);
+  text("Level 2", width / 2, height / 2 + 40);
+  pop();
 }
 
 /**
