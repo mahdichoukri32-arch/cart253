@@ -156,6 +156,9 @@ function gameplay() {
   drawCreature();
   drawProgressBar();
   drawScore();
+  if (score === 15 && state === "gameplay") {
+    state = "win";
+  }
 }
 
 // The creature move along the rope
@@ -182,6 +185,16 @@ function moveCreature() {
       creature.x += creature.velocity;
     }
   }
+  creature.x = constrain(
+    creature.x,
+    creature.size / 2,
+    width - creature.size / 2,
+  );
+  creature.y = constrain(
+    creature.y,
+    creature.size / 2,
+    height - creature.size / 2,
+  );
 }
 
 // The obstacle are moving back and fourth as soon as they touch the screen
@@ -308,6 +321,7 @@ function win() {
   push();
   fill("#ffff");
   text(winString, width / 2, height / 2);
+  pop();
 
   push();
   fill(0);
@@ -331,6 +345,8 @@ function resetGame() {
   /*Creature initial position*/
   creature.x = 65;
   creature.y = 450;
+  creature.independent = false;
+  creature.lerp = 0.1;
 
   //Score
 
@@ -359,8 +375,7 @@ function mousePressed() {
     }
   } else if (state === "ending") {
     resetGame();
-  } else {
-    state = "win";
+  } else if (state === "win") {
     window.open("LEVEL_4.html");
   }
 }

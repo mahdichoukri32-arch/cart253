@@ -155,7 +155,9 @@ function gameplay() {
   drawRope();
   drawCreature();
   drawProgressBar();
-  drawScore();
+  if (score === 15) {
+    drawScore();
+  }
 }
 
 // The creature move along the rope
@@ -308,6 +310,7 @@ function win() {
   push();
   fill("#ffff");
   text(winString, width / 2, height / 2);
+  pop();
 
   push();
   fill(0);
@@ -331,6 +334,8 @@ function resetGame() {
   /*Creature initial position*/
   creature.x = 65;
   creature.y = 450;
+  creature.independent = false;
+  creature.lerp = 0.1;
 
   //Score
 
@@ -361,6 +366,5 @@ function mousePressed() {
     resetGame();
   } else {
     state = "win";
-    window.open("LEVEL_3.html");
   }
 }
