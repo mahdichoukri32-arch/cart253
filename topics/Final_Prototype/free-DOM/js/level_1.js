@@ -13,7 +13,7 @@ let score = 0;
 
 /** Text to display for the title and ending */
 let titleString = "free-Dom Demo";
-let endingString = "you lose";
+let endingString = "Game Over";
 let winString = "You Win!";
 
 //We start by the title
