@@ -142,3 +142,50 @@ I also added a slight shaking movement by introducing random variations between 
 Through this week's work, I realized that programming a game requires more than making its mechanics functional. I also need to consider how each technical decision influences the player's experience. In this project, even a small change in the creature's movement can help communicate its growing resistance.
 
 For the next stage, I want to develop the creature's independence and explore how the obstacles can gradually disappear without the player immediately noticing. I also still need to work on the creature's visual appearance. Ultimately, I want to transform the experience from a traditional obstacle game into a reflection on the difference between guiding and controlling someone.
+
+# 2026/11/30
+
+This week, I continued developing my final project, _free-DOM_, by completing the third and fourth levels of my prototype. My main objective was to create a progressive transition between a traditional obstacle-avoidance game and an experience that questions the relationship between the player and the creature, particularly the distinction between guidance and domination.
+
+### Programming process
+
+For Level 3, I introduced a new property called `independent` to alternate between two different behaviours. The creature can either follow the player's mouse through the `lerp()` function or move independently using its own velocity. I used conditionals and random values to make the transition between these behaviours unpredictable. I thought that moving directly from a creature that occasionally resists the player's guidance in Level 2 to a completely uncontrollable creature would be too destabilizing. Therefore, I designed Level 3 as the calm before the storm. The creature begins to express its independence, but the player can still complete the level with some effort.
+
+Another important mechanic was the progressive disappearance of the obstacles. I based this idea on my previous prototype, _Cooking Simulator_, in which I used different score thresholds to represent the different cooking stages of an egg through changes in colour. In _free-DOM_, I adapted this principle to deactivate an obstacle every three points.
+
+However, programming the disappearance of the obstacles was more challenging than I expected. I needed to prevent certain obstacles from being repositioned while maintaining the movement and varied positioning of the remaining ones. By introducing an `active` property and combining arrays, loops, and conditionals, I was able to gradually reduce the number of obstacles without removing them from the array itself.
+
+During my playtesting, I also realized that Level 3 was initially almost impossible to complete unless I positioned the creature in a corner of the canvas, which felt like cheating. I decided to reduce the dimensions and speed of the obstacles and adjust the range of random interpolation values. These modifications allowed me to preserve the unpredictability of the creature's behaviour without preventing the player from enjoying the game.
+
+For Level 4, I introduced a variable called `tension`, which increases when the player holds down the mouse button and decreases when they release it. I used conditionals to create three different stages of resistance, represented by increasingly intense random movements. The tension symbolizes the domination imposed on a creature that has become more independent than ever. Its shaking becomes an expression of its desire for freedom.
+
+I also replaced the traditional victory and defeat system with two possible endings. Since there are no longer any obstacles, the real conflict is no longer between the player and the environment but between the player and the creature. The ending is therefore determined by the player's decision to maintain control or let the creature follow its own path.
+
+### User experience and artistic intentions
+
+I wanted the transition toward the actual purpose of the game to be gradual rather than abrupt. Ideally, the player will not immediately realize that the external obstacles are disappearing and that the main challenge is becoming their relationship with the creature they initially controlled.
+
+When the player reaches the final level, I would like them to experience frustration and confusion because of the creature's behaviour. Throughout the previous levels, they have been encouraged to protect and control it. However, these actions are no longer necessarily beneficial to the creature.
+
+The two ending messages represent the double meaning of the title _free-DOM_. The word **free** represents freedom and liberation, while **DOM** refers to domination. Through these endings, I want the player to reflect on the position they have chosen: whether to respect the creature's freedom or maintain control despite its resistance.
+
+### Personal reflection and learning
+
+Through this project, I discovered how relatively simple programming concepts, such as velocity, mouse coordinates, interpolation, and random values, can be adapted to communicate more complex ideas.
+
+For example, using `constrain()` allowed me to limit the creature's unpredictable movements without completely removing its irregular behaviour. Combining arrays and loops also helped me generate multiple obstacles and manage their dimensions, positions, and disappearance more efficiently.
+
+What I particularly appreciate about this project is that programming is not simply a way to make the game functional. It also allows me to express an artistic intention through the behaviour of an object. The creature's movement, its resistance, and the gradual disappearance of the obstacles all contribute to communicating the concept of freedom.
+
+I am very satisfied with my current prototype because I have successfully translated my original idea into functional gameplay mechanics. The main concept I imagined at the beginning of the project is now present in my code.
+
+### Next steps
+
+For the final version, I would like to develop a visual identity inspired by nature. I imagine the environment from the perspective of a small creature surrounded by tall grass. The rectangular obstacles will become rocks, with darker colours and slightly rounded shapes.
+
+The creature will become a colourful caterpillar with a more playful and childlike appearance, rounded antennae, and a simple smiling face. I am also considering visually representing the consequences of the player's final decision by transforming the caterpillar into a butterfly in one ending and showing a sick or possibly dead caterpillar in the other.
+
+Finally, I would like to improve the visual design of the title, defeat, victory, and ending screens to create a more consistent artistic universe. I am also considering adding background music and sound effects to emphasize specific events, such as collisions with obstacles.
+![Level 3 of the game](./topics/Final_Prototype/free-DOM/assets/images/level_3.png)
+![Level 4 of the game](./topics/Final_Prototype/free-DOM/assets/images/level_4.png)
+![Caterpillar](./topics/Final_Prototype/free-DOM/assets/images/cute.jpg)
