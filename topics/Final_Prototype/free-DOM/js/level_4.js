@@ -1,8 +1,10 @@
 /**
- * free-DOM
+ * free-DOM — Level 4
  * Mariam-Choukri Mahdi
  *
- * How far can you guide without dictate ?
+ * The obstacles are gone. The player must choose
+ * between maintaining control and letting the creature
+ * follow its own path.
  */
 
 "use strict";
@@ -15,35 +17,27 @@ let freeString = "You let go.";
 //We start by the title
 let state = "title";
 
-//Tension
+// Measures the tension accumulated while holding the creature.
 
 let tension = 0;
 
-/** Your steed */
+// The little creature that the player is responsible for.
 
 let creature = {
-  //Head
-  x: 65,
+  //Position
+  x: 55,
   y: 450,
-  size: 80,
+
+  // Dimensions
+  size: 40,
+  // Movement
   canMove: true,
   lerp: 0.1,
   independent: false,
   velocity: 4,
-
-  //Tails
-  x: 60,
-  y: 450,
-  size: 60,
-  canMove: true,
-
-  x: 55,
-  y: 450,
-  size: 40,
-  canMove: true,
 };
 
-/** Your harness */
+// The rope connects the creature to the player's mouse.
 
 let rope = {
   x: 0,
@@ -51,8 +45,9 @@ let rope = {
 };
 
 /**
- * Create a Canvas
+ * Creates the canvas and defines the default text settings.
  */
+
 function setup() {
   createCanvas(900, 500);
 
@@ -61,8 +56,12 @@ function setup() {
   textAlign(CENTER, CENTER);
 }
 
+/**
+ * Displays the appropriate screen depending on
+ * the current state of the game.
+ */
+
 function draw() {
-  //Check the state and call the appropriate function
   if (state === "title") {
     titlePresentation();
   } else if (state === "gameplay") {
@@ -74,17 +73,24 @@ function draw() {
   }
 }
 
+/**
+ * Displays the title, level number, and start button.
+ */
+
 function titlePresentation() {
   background("#D8BFD8");
 
-  /* The position of our creature -> turn to start button*/
+  // The creature's initial position is used
+  // to represent the start button.
+
+  /* Start button*/
   push();
   fill(255);
   noStroke();
   textSize(32);
   circle(65, 450, 80);
 
-  /* The text*/
+  // Title of the game
 
   fill("#D8BFD8");
   text("start", 65, 450 - 0);
@@ -95,11 +101,16 @@ function titlePresentation() {
   text(titleString, width / 2, height / 2);
   pop();
 
+  // Level number
+
   push();
   fill(255);
   textSize(20);
   text("Level 4", width / 2, height / 2 + 40);
   pop();
+
+  // Instructions to help the player understand
+  // their responsibility toward the creature.
 
   push();
   fill("#ae3ab6");
@@ -112,6 +123,8 @@ function titlePresentation() {
   );
   pop();
 
+  // Emphasize the player's responsibility for the final choice.
+
   push();
   fill("#4B0082");
   textSize(18);
@@ -122,28 +135,48 @@ function titlePresentation() {
 }
 
 /**
- * We will start drawing a circle (our creature) who is guide by us with our mouse (string). The creature will face obstacles.
+ * Updates the creature without obstacles.
+ * The rope is only visible while the player holds it.
  */
 function gameplay() {
   background("#DDA0DD");
+
+  // Keep the rope within the canvas boundaries.
 
   rope.x = constrain(mouseX, creature.size / 2, width - creature.size / 2);
   rope.y = constrain(mouseY, creature.size / 2, height - creature.size / 2);
 
   moveCreature();
+
+  // Hide the rope when the mouse is released to visually
+  // represent the creature's freedom.
+
   if (mouseIsPressed === true) {
     drawRope();
   }
   drawCreature();
 }
 
-// The creature move along the rope
+/**
+ * Increases the creature's resistance when held
+ * and allows independent movement when released.
+ */
 
 function moveCreature() {
+  // Tension increases while the player maintains control.
   if (mouseIsPressed === true) {
     tension += 1;
+
+    // Maintain the connection between the creature and
+    // the player while the mouse button is held.
+
     creature.x = lerp(creature.x, rope.x, creature.lerp);
     creature.y = lerp(creature.y, rope.y, creature.lerp);
+
+    // Divide the tension into three stages of resistance.
+    // The increasingly intense shaking communicates
+    // the creature's discomfort with being controlled.
+
     if (tension < 100) {
       creature.x += random(-1, 1);
       creature.y += random(-1, 1);
@@ -155,22 +188,39 @@ function moveCreature() {
       creature.y += random(-6, 6);
     }
   } else {
+    // Reduce the tension when the player stops controlling
+    // the creature.
+
+    // Releasing the mouse allows the creature
+    // to follow its own path.
+
     creature.x += creature.velocity;
     tension -= 1;
   }
+
+  // Prevent tension from becoming negative or exceeding
+  // the maximum resistance threshold.
+
   tension = constrain(tension, 0, 300);
+
+  // Excessive control triggers the ending where
+  // the player has held on for too long.
+
   if (tension === 300) {
     state = "kept";
   } else if (mouseIsPressed === false) {
+    // Wait until the creature has completely left the canvas
+    // before displaying the freedom ending.
+
     if (creature.x >= width + creature.size / 2) {
       state = "free";
     }
   }
 }
 
-/** Our creature get guide by you */
-
-// The creature
+/**
+ * Draws the little creature as a circle.
+ */
 
 function drawCreature() {
   push();
@@ -180,7 +230,10 @@ function drawCreature() {
   pop();
 }
 
-//The rope that guide the creature
+/**
+ * Draws the rope connecting the creature to the player.
+ * The rope represents the player's guidance and control.
+ */
 
 function drawRope() {
   push();
@@ -190,12 +243,19 @@ function drawRope() {
   pop();
 }
 
+/**
+ * Displays the consequences of excessive control.
+ */
+
 function kept() {
   background("#800080");
   push();
   fill("#ffff");
   text(keptString, width / 2, height / 2);
   pop();
+
+  // Invite the player to reflect on the consequences
+  // of excessive control.
 
   push();
   fill(255);
@@ -204,12 +264,18 @@ function kept() {
   pop();
 }
 
+/**
+ * Displays the ending where the creature gains its freedom.
+ */
+
 function free() {
   background("#ff00ff");
   push();
   fill("#ffff");
   text(freeString, width / 2, height / 2);
   pop();
+
+  // Present letting go as an alternative form of care.
 
   push();
   fill(255);
@@ -222,6 +288,10 @@ function free() {
   pop();
 }
 
+/**
+ * Restores the initial game settings to restart the level.
+ */
+
 function resetGame() {
   push();
   fill(255);
@@ -233,20 +303,33 @@ function resetGame() {
   creature.x = 65;
   creature.y = 450;
   creature.independent = false;
+
+  // Restore the initial responsiveness of the creature.
+
   creature.lerp = 0.1;
+
+  // Remove the tension accumulated during the previous attempt.
+
   tension = 0;
 
   /** Title apppartion  */
   state = "title";
 }
 
+/**
+ * Handles mouse interactions depending on the game state.
+ */
+
 function mousePressed() {
   if (state === "title") {
+    // Measure the distance between the mouse and the creature.
+
     let d = dist(creature.x, creature.y, mouseX, mouseY);
 
     if (d < 30) {
       state = "gameplay";
     }
+    // Allow another attempt after the excessive control ending.
   } else if (state === "kept" || state === "win") {
     resetGame();
   }

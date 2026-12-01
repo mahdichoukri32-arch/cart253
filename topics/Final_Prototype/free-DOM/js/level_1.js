@@ -1,53 +1,55 @@
 /**
- * free-DOM
+ * free-DOM — Level 1
  * Mariam-Choukri Mahdi
  *
- * How far can you guide without dictate ?
+ * How far can you guide without dictating?
+ *
+ * The player is responsible for a little creature and must
+ * guide it through moving obstacles using the mouse as a rope.
+ * This first level introduces the relationship between the
+ * player and the creature through guidance and protection.
+ *
+ * Controls:
+ * - Click on the start button to begin.
+ * - Move the mouse to guide the creature.
+ * - Click on the Game Over screen to restart.
+ * - Click on the victory screen to access Level 2.
+ *
  */
-
 "use strict";
 
-//Score
+// The score represents the player's progress through the level.
 
 let score = 0;
 
-/** Text to display for the title and ending */
+// Text displayed on the different screens.
 let titleString = "free-Dom Demo";
 let endingString = "Game Over";
 let winString = "You Win!";
 
-//We start by the title
+// The game starts with the title screen.
 let state = "title";
 
-//Obstacles multiplication
+// An array to store the different obstacles.
 
 let obstacles = [];
 
-//Tails
-let tails = [];
-
-/** Your steed */
+// The little creature that the player is responsible for.
 
 let creature = {
-  //Head
-  x: 65,
-  y: 450,
-  size: 80,
-  canMove: true,
-
-  //Tails
-  x: 60,
-  y: 450,
-  size: 60,
-  canMove: true,
-
+  // Position
   x: 55,
   y: 450,
+
+  // Dimensions
+
   size: 40,
+  // Movement
+
   canMove: true,
 };
 
-/** Your harness */
+// The rope connects the creature to the player's mouse.
 
 let rope = {
   x: 0,
@@ -55,14 +57,20 @@ let rope = {
 };
 
 /**
- * Create a Canvas
+ * Creates the canvas, generates the initial obstacles,
+ * and defines the default text settings.
  */
 function setup() {
   createCanvas(900, 500);
 
-  //Obstacles
+  // Create five obstacles using a loop instead of
+  // defining each obstacle individually.
   for (let i = 0; i < 5; i++) {
     let obstacle = createObstacle();
+
+    // Leave enough space between the initial obstacles
+    // for the player to move the creature.
+
     obstacle.x = 300 + i * 350;
     obstacles.push(obstacle);
   }
@@ -72,17 +80,35 @@ function setup() {
   textAlign(CENTER, CENTER);
 }
 
-//Create many obstacles
-
+/**
+ * Creates an obstacle with a random position.
+ * The obstacles represent the dangers from which
+ * the player needs to protect the creature.
+ */
 function createObstacle() {
   let obstacle = {
+    // Colour
+
     color: "#9932CC",
+
+    // Position
+
     x: random(300, width),
     y: random(0, height - 200),
+
+    // Dimensions
+
     width: 50,
     height: 200,
+
+    // Velocity
+
     velocity: -3,
   };
+
+  // Randomly change the orientation of the obstacle
+  // to create different challenges for the player.
+
   if (random() < 0.5) {
     obstacle.width = 200;
     obstacle.height = 50;
@@ -91,8 +117,12 @@ function createObstacle() {
   return obstacle;
 }
 
+/**
+ * Displays the appropriate screen depending on
+ * the current state of the game.
+ */
+
 function draw() {
-  //Check the state and call the appropriate function
   if (state === "title") {
     titlePresentation();
   } else if (state === "gameplay") {
@@ -103,32 +133,47 @@ function draw() {
     win();
   }
 }
+
+/**
+ * Introduces the game and explains how the player
+ * can interact with the creature.
+ */
+
 function titlePresentation() {
   background("#D8BFD8");
 
-  /* The position of our creature -> turn to start button*/
+  // The creature's initial position is used
+  // to represent the start button.
+
   push();
   fill(255);
   noStroke();
   textSize(32);
   circle(65, 450, 80);
 
-  /* The text*/
+  // Start button text
 
   fill("#D8BFD8");
   text("start", 65, 450 - 0);
   pop();
+
+  // Title of the game
 
   push();
   fill("#ffff");
   text(titleString, width / 2, height / 2);
   pop();
 
+  // Level number
+
   push();
   fill(255);
   textSize(20);
   text("Level 1", width / 2, height / 2 + 40);
   pop();
+
+  // Instructions to help the player understand
+  // their responsibility toward the creature.
 
   push();
   fill("#ae3ab6");
@@ -147,69 +192,112 @@ function titlePresentation() {
 }
 
 /**
- * We will start drawing a circle (our creature) who is guide by us with our mouse (string). The creature will face obstacles.
+ * The player guides the creature through moving obstacles.
+ * This function updates the movement, checks for collisions,
+ * and displays the player's progress.
  */
+
 function gameplay() {
   background("#DDA0DD");
+
+  // Connect the rope to the mouse while keeping
+  // its position within the canvas.
 
   rope.x = constrain(mouseX, creature.size / 2, width - creature.size / 2);
   rope.y = constrain(mouseY, creature.size / 2, height - creature.size / 2);
 
   moveCreature();
 
+  // Use a loop to move and draw every obstacle in the array.
+
   for (let obstacle of obstacles) {
     moveObstacle(obstacle);
     drawObstacle(obstacle);
+
+    // The game ends if the creature touches an obstacle.
 
     if (checkCollision(obstacle) === true) {
       state = "ending";
     }
   }
 
+  // Display the creature and its connection to the player.
+
   drawRope();
   drawCreature();
+
+  // Display the player's progress.
+
   drawProgressBar();
   drawScore();
 }
 
-// The creature move along the rope
+/**
+ * Moves the creature toward the rope.
+ * The creature depends entirely on the player's guidance
+ * during this first level.
+ */
 
 function moveCreature() {
+  // Use lerp() to create a smooth movement instead of
+  // making the creature follow the mouse instantly.
+
   if (creature.canMove === true) {
     creature.x = lerp(creature.x, rope.x, 0.1);
     creature.y = lerp(creature.y, rope.y, 0.1);
   }
 }
 
-// The obstacle are moving back and fourth as soon as they touch the screen
+/**
+ * Moves an obstacle from right to left.
+ * When it leaves the canvas, it is repositioned on the right
+ * to create a continuous flow of obstacles.
+ */
 
 function moveObstacle(obstacle) {
   if (creature.canMove === true) {
     obstacle.x += obstacle.velocity;
 
+    // Wait until the entire obstacle has left the canvas
+    // before updating the score and repositioning it.
+
     if (obstacle.x <= -obstacle.width) {
+      // Increase the score until it reaches its maximum.
+      // The next completed obstacle triggers the victory screen.
       if (score < 15) {
         score += 1;
       } else {
         state = "win";
       }
 
+      // Start looking for the rightmost obstacle
+      // from the right edge of the canvas.
       let rightEdge = width;
+
+      // Compare the right edge of every obstacle
+      // to avoid overlapping them when they reappear.
 
       for (let otherObstacle of obstacles) {
         if (otherObstacle.x + otherObstacle.width > rightEdge) {
           rightEdge = otherObstacle.x + otherObstacle.width;
         }
       }
+
+      // Add a random distance between obstacles
+      // to make their arrival less predictable.
+
       obstacle.x = rightEdge + random(150, 250);
+
+      // Change the vertical position to create a new challenge.
+
       obstacle.y = random(0, height - obstacle.height);
     }
   }
 }
 
-/** Our creature get guide by you */
-
-// The creature
+/**
+ * Draws the little creature as a circle.
+ */
 
 function drawCreature() {
   push();
@@ -219,7 +307,11 @@ function drawCreature() {
   pop();
 }
 
-//The rope that guide the creature
+/**
+ * Draws the rope connecting the creature to the player.
+ * The rope visually represents the player's guidance
+ * and control over the creature.
+ */
 
 function drawRope() {
   push();
@@ -229,7 +321,10 @@ function drawRope() {
   pop();
 }
 
-//The Obstacle that you have to avoid
+/**
+ * Draws an obstacle using its colour, position,
+ * and dimensions.
+ */
 
 function drawObstacle(obstacle) {
   push();
@@ -239,16 +334,25 @@ function drawObstacle(obstacle) {
   pop();
 }
 
-// Progress Bar
+/**
+ * Displays a progress bar to help the player understand
+ * how close they are to completing the level.
+ */
 
 function drawProgressBar() {
+  // Convert the score into a value between 0 and 1.
+
   let progress = constrain(score / 15, 0, 1);
+
+  // Background of the progress bar
 
   push();
   fill("#6A5ACD");
   noStroke();
   rect(30, 45, 300, 15);
   pop();
+
+  // The filled part grows as the score increases.
 
   push();
   fill("#483D8B");
@@ -257,7 +361,11 @@ function drawProgressBar() {
   pop();
 }
 
-//Score - Numbers
+/**
+ * Displays the current score in the upper-right corner
+ * of the canvas.
+ */
+
 function drawScore() {
   push();
   fill(255);
@@ -267,10 +375,18 @@ function drawScore() {
   pop();
 }
 
-// How to detect a collision
+/**
+ * Detects a collision by comparing the boundaries
+ * around the creature with the edges of an obstacle.
+ */
 
 function checkCollision(obstacle) {
+  // Use the radius to estimate the creature's boundaries.
+
   let radius = creature.size / 2;
+
+  // Check whether the horizontal and vertical boundaries
+  // of the creature overlap those of the obstacle.
 
   if (
     creature.x + radius >= obstacle.x &&
@@ -282,6 +398,11 @@ function checkCollision(obstacle) {
   }
 }
 
+/**
+ * Displays the Game Over screen when the player
+ * fails to protect the creature from an obstacle.
+ */
+
 function ending() {
   background("#800080");
   push();
@@ -290,11 +411,18 @@ function ending() {
   pop();
 }
 
+/**
+ * Displays the victory screen and introduces
+ * the next level of the game.
+ */
+
 function win() {
   background("#ff00ff");
   push();
   fill("#ffff");
   text(winString, width / 2, height / 2);
+
+  // Button to represent access to Level 2.
 
   push();
   fill(0);
@@ -302,30 +430,41 @@ function win() {
   circle(450, 350, 100);
   pop();
 
+  // Next level text
+
   push();
   fill("#D8BFD8");
   text("level 2", 450, 350);
   pop();
 }
 
+/**
+ * Resets the game after a collision so the player
+ * can start the level again.
+ */
+
 function resetGame() {
+  // Draw the start button.
+
   push();
   fill(255);
   noStroke();
   circle(65, 450, 100);
   pop();
 
-  /*Creature initial position*/
+  // Restore the creature's initial position.
   creature.x = 65;
   creature.y = 450;
 
-  //Score
+  // Reset the player's progress.
 
   score = 0;
 
-  //Obstacle
+  // Empty the array to remove the previous obstacles.
 
   obstacles = [];
+
+  // Generate five new obstacles for the next attempt.
 
   for (let i = 0; i < 5; i++) {
     let obstacle = createObstacle();
@@ -333,20 +472,32 @@ function resetGame() {
     obstacles.push(obstacle);
   }
 
-  /** Title apppartion  */
+  // Return to the title screen.
   state = "title";
 }
 
+/**
+ * Allows the player to start, restart, or access
+ * the next level through mouse interactions.
+ */
+
 function mousePressed() {
   if (state === "title") {
+    // Check the distance between the mouse
+    // and the creature's initial position.
     let d = dist(creature.x, creature.y, mouseX, mouseY);
+    // Start the game when the player clicks near the creature.
 
     if (d < 30) {
       state = "gameplay";
     }
   } else if (state === "ending") {
+    // Allow the player to try again after losing.
+
     resetGame();
   } else {
+    // Open the next level.
+
     state = "win";
     window.open("LEVEL_2.html");
   }
