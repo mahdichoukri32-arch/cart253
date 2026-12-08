@@ -34,6 +34,10 @@ let state = "title";
 
 let obstacles = [];
 
+//  An array to store the caterpillar body.
+
+let bodySegments = [];
+
 // The little creature that the player is responsible for.
 
 let creature = {
@@ -41,11 +45,15 @@ let creature = {
   x: 55,
   y: 450,
 
+  //Colors
+  colors: ["#8BA65E", "#D52D32", "#F4B0A5", "#F9DF85", "#A1B96E"],
+
   // Dimensions
 
   size: 40,
   segments: 5,
   spacing: 15,
+  maxSpacing: 25,
 
   // Movement
 
@@ -66,8 +74,7 @@ let rope = {
 function setup() {
   createCanvas(900, 500);
 
-  // Create five obstacles using a loop instead of
-  // defining each obstacle individually.
+  // Create five obstacles using a loop instead of defining each obstacle individually.
   for (let i = 0; i < 5; i++) {
     let obstacle = createObstacle();
 
@@ -76,6 +83,17 @@ function setup() {
 
     obstacle.x = 300 + i * 350;
     obstacles.push(obstacle);
+  }
+
+  // Create five circle by using a loop to represent the caterpillar body
+
+  for (let i = 0; i < creature.segments; i++) {
+    let segments = {
+      x: creature.x - i * creature.spacing,
+      y: creature.y,
+    };
+
+    bodySegments.push(segments);
   }
 
   //Text settings
@@ -228,6 +246,7 @@ function gameplay() {
 
   drawRope();
   drawCreature();
+  drawFace();
 
   // Display the player's progress.
 
@@ -304,9 +323,116 @@ function moveObstacle(obstacle) {
 
 function drawCreature() {
   push();
-  fill("#fae4ff");
+
   noStroke();
-  circle(creature.x, creature.y, creature.size);
+
+  bodySegments[0].x = creature.x;
+  bodySegments[0].y = creature.y;
+
+  for (let i = 1; i < bodySegments.length; i++) {
+    bodySegments[i].x = lerp(
+      bodySegments[i].x,
+      bodySegments[i - 1].x - creature.spacing,
+      0.2,
+    );
+
+    bodySegments[i].y = lerp(bodySegments[i].y, bodySegments[i - 1].y, 0.2);
+
+    let distance = dist(
+      bodySegments[i].x,
+      bodySegments[i].y,
+      bodySegments[i - 1].x,
+      bodySegments[i - 1].y,
+    );
+
+    if (distance > creature.maxSpacing) {
+      let correction = (distance - creature.maxSpacing) / distance;
+      bodySegments[i].x = lerp(
+        bodySegments[i].x,
+        bodySegments[i - 1].x,
+        correction,
+      );
+
+      bodySegments[i].y = lerp(
+        bodySegments[i].y,
+        bodySegments[i - 1].y,
+        correction,
+      );
+    }
+  }
+
+  for (let i = bodySegments.length - 1; i >= 0; i--) {
+    fill(creature.colors[i]);
+
+    circle(
+      bodySegments[i].x, //Position x
+      bodySegments[i].y, //Position y
+      creature.size - i * 4, //Diameter
+    );
+  }
+
+  pop();
+}
+
+function drawFace() {
+  push();
+
+  // Face
+
+  fill("#F9DF85");
+
+  noStroke();
+
+  arc(creature.x, creature.y, creature.size, creature.size, 0, PI, CHORD);
+
+  // Right eye
+  fill("#DDB347");
+  ellipse(creature.x + 8, creature.y - 6, 8, 11);
+
+  fill("#29251D");
+  ellipse(creature.x + 8, creature.y - 6, 5, 8);
+
+  fill(255);
+  circle(creature.x + 7, creature.y - 8, 2);
+  circle(creature.x + 9, creature.y - 4, 1);
+
+  // Left eye
+  fill("#DDB347");
+  ellipse(creature.x - 8, creature.y - 6, 8, 11);
+
+  fill("#29251D");
+  ellipse(creature.x - 8, creature.y - 6, 5, 8);
+
+  fill(255);
+  circle(creature.x - 9, creature.y - 8, 2);
+  circle(creature.x - 7, creature.y - 4, 1);
+
+  // Nose
+  noStroke();
+  fill("#D52D32");
+  circle(creature.x, creature.y + 5, 6);
+
+  // Smile
+  noFill();
+  stroke("#A34B39");
+  strokeWeight(1);
+
+  arc(creature.x, creature.y + 10, 12, 8, 0, PI);
+
+  // Antennae
+  stroke("#8BA65E");
+  strokeWeight(3);
+
+  line(creature.x - 6, creature.y - 13, creature.x - 10, creature.y - 22);
+
+  line(creature.x + 6, creature.y - 13, creature.x + 10, creature.y - 22);
+
+  noStroke();
+  fill("#8BA65E");
+
+  ellipse(creature.x - 11, creature.y - 23, 8, 5);
+  ellipse(creature.x + 11, creature.y - 23, 8, 5);
+
   pop();
 }
 
