@@ -44,6 +44,9 @@ let creature = {
   // Dimensions
 
   size: 40,
+  segments: 5,
+  spacing: 15,
+
   // Movement
 
   canMove: true,

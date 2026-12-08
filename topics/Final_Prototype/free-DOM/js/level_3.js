@@ -15,6 +15,8 @@
 
 let score = 0;
 
+let winTimer = 0;
+
 /** Text to display for the title and ending */
 let titleString = "free-Dom Demo";
 let endingString = "Game Over";
@@ -210,7 +212,11 @@ function gameplay() {
   // provided that no collision has ended the game.
 
   if (score === 15 && state === "gameplay") {
-    state = "win";
+    winTimer += 1;
+
+    if (winTimer >= 120) {
+      state = "win";
+    }
   }
 }
 
@@ -478,6 +484,8 @@ function resetGame() {
   //Score
 
   score = 0;
+
+  winTimer = 0;
 
   //Obstacle
 
