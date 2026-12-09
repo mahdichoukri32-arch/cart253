@@ -109,3 +109,9 @@ Don't forget to touch the canvas to start the sound for the offline version.
 [Boba](https://mahdichoukri32-arch.github.io/cart253/topics/Arrays_Prototype/Boba)
 [View code](https://github.com/mahdichoukri32-arch/cart253/tree/main/topics/Arrays_Prototype/Boba)
 ![Bubble_Tea](./topics/Arrays_Prototype/Image/Boba.png)
+
+## Final Prototype : free-DOM
+
+[free-DOM](https://mahdichoukri32-arch.github.io/cart253/topics/Final_Prototype/free-DOM)
+[View code](https://github.com/mahdichoukri32-arch/cart253/tree/main/topics/Final_Prototype/free-DOM)
+![free-DOM](./topics/Final_Prototype/free-DOM/assets/images/level_1_gameplay.png);

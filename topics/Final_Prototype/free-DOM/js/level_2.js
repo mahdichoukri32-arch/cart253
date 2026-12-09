@@ -15,7 +15,7 @@ let score = 0;
 
 // Text displayed on the different screens.
 
-let titleString = "free-Dom";
+let titleString = "free-DOM";
 let endingString = "Game Over";
 let winString = "You Win!";
 

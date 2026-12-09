@@ -18,7 +18,7 @@ let score = 0;
 let winTimer = 0;
 
 /** Text to display for the title and ending */
-let titleString = "free-Dom";
+let titleString = "free-DOM";
 let endingString = "Game Over";
 let winString = "You Win!";
 

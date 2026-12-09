@@ -189,3 +189,63 @@ Finally, I would like to improve the visual design of the title, defeat, victory
 ![Level 3 of the game](./topics/Final_Prototype/free-DOM/assets/images/level_3.png)
 ![Level 4 of the game](./topics/Final_Prototype/free-DOM/assets/images/level_4.png)
 ![Caterpillar](./topics/Final_Prototype/free-DOM/assets/images/cute.jpg)
+
+# 2026/12/08
+
+# 2026/12/08
+
+This week, I focused on finalizing the visual identity of my final project, _free-DOM_. As I explained in my previous journal entry, I wanted to establish the gameplay mechanics of the four levels before developing their visual appearance. My objective this week was to create an artistic environment that would support the original concept of my game and reinforce the relationship between the player and the creature.
+
+### Visual inspiration and artistic development
+
+When I first started developing this project, I was inspired by the Japanese Emperor Caterpillar, particularly because of its unusual appearance and expressive facial features. However, for the final design of my creature, I found another source of inspiration in a caterpillar plush toy that I have at home.
+
+I used photographs of my plush toy as visual references, particularly for the colours of its body, its rounded shapes, its eyes, its red nose, and its antennae. I wanted to preserve its playful and childlike appearance while adapting it to the geometric shapes that I could create using p5.js.
+
+What I particularly appreciate about this visual choice is the contrast between the innocent appearance of the creature and the more serious subject of the game. I want the player to develop a certain affection for the caterpillar and feel responsible for protecting it. This emotional connection is important because the player will eventually have to question whether their protection is still necessary or has become a form of domination.
+
+As I mentioned last week, I also wanted to create an environment inspired by nature. I replaced the original background with an illustration representing the sky, grass, and soil. I transformed the rectangular obstacles into rocks by changing their colours, adding outlines, and rounding their corners. I also replaced the original purple colour palette with colours that were more consistent with the natural environment.
+
+For the typography, I chose the Schoolbell font because its handwritten appearance complements the childlike design of the caterpillar. I wanted the title, instructions, progress bar, and different ending screens to belong to the same visual universe.
+
+### Programming process
+
+The most challenging part of this week's work was creating and animating the caterpillar's body. Drawing its appearance was not necessarily the most difficult aspect. The real challenge was making the different parts of its body follow the movement of its head while maintaining a coherent shape.
+
+To achieve this, I explored the p5.js tutorial _Repeating with Loops_, which helped me further develop my knowledge of arrays and loops. Instead of drawing and controlling each circle individually, I created an array containing the different segments of the caterpillar's body.
+
+What I found particularly interesting was that I could reuse the `lerp()` function, which I had already used to create the relationship between the rope and the creature during the first week of this project. This time, I applied the same principle to the relationship between the different segments of its body. Each segment gradually follows the position of the previous one, creating a more fluid movement.
+
+However, using interpolation alone was not sufficient to maintain the shape of the caterpillar. When the creature moved quickly, the distance between its segments could become too large. To prevent this, I used the `dist()` function to calculate the distance between consecutive segments and introduced a maximum distance between them.
+
+This reminded me of my _Bubble Tea_ prototype, in which I struggled to make the straw bend naturally as it moved. Although both projects involved creating more organic movements, the challenge was different in _free-DOM_. Instead of controlling the movement of a single object, I had to manage the relationship between multiple segments forming the caterpillar's body. By combining arrays, loops, interpolation, and distance calculations, I was able to make these segments move together while maintaining the overall shape of the creature.
+
+I also experimented with the order in which the segments were drawn. By drawing them in reverse order, I was able to place the caterpillar's head in front of the other parts of its body. I then created a separate function for its facial features, positioning each element relative to the coordinates of its head.
+
+Another modification I made concerned the transition at the end of Level 3. Since the obstacles gradually disappear throughout this level, I wanted the player to have enough time to experience the absence of obstacles before moving to the next level. I introduced a timer that delays the victory screen after the progress bar becomes full.
+
+This modification was important to me because I did not want the disappearance of the obstacles to become insignificant due to an immediate transition. I wanted to give the player a moment to experience the environment without the dangers that had previously justified their control over the creature.
+
+### Final endings and artistic intentions
+
+For the fourth level, I developed the visual representations of the two endings that I had imagined during the previous weeks.
+
+If the player chooses to release the caterpillar, a butterfly appears. Its transformation represents the possibility of growing and developing independently when given the freedom to do so. On the other hand, if the player continues to impose their control, an image of a dead caterpillar appears.
+
+I wanted these two endings to communicate different emotional experiences. I chose a light green background for the ending associated with freedom and a dark red background for the ending associated with domination. I also experimented with different butterfly illustrations before choosing one that was more consistent with the playful visual identity of my game.
+
+The purpose of these visual changes was not to introduce a new meaning to the project but to reinforce the concept that I had imagined from the beginning. Throughout the four levels, the player is encouraged to protect the creature. However, the creature gradually develops its own independence, and the actions that were initially beneficial can eventually become harmful.
+
+### Personal reflection
+
+Looking back at my work throughout the semester, I can see several connections between my final project and my previous prototypes. In _Do You Control It?_, I explored the frustration of trying to control something that does not respond exactly as expected. In _Cooking Simulator_, I explored how maintaining an action for too long can lead to negative consequences. With _free-DOM_, I was able to bring these ideas together within a more developed interactive experience.
+
+What I appreciate most about this final project is that I was able to maintain my original artistic intention while progressively finding technical solutions to express it. The programming concepts that I learned throughout the semester gave me more possibilities to represent ideas that I initially found difficult to translate into an interactive experience.
+
+I hope that people playing _free-DOM_ will reflect on their own relationship with control. Sometimes, we become so accustomed to protecting someone that we do not realize when our protection is no longer necessary. I want the player to question whether caring for someone means continuing to guide them or accepting that they can eventually follow their own path.
+
+In the future, I would like to continue developing interactive experiences in which the user's actions are not only part of the gameplay but also contribute to the meaning of the artwork.
+[Caterpillar_Face](./topics/Final_Prototype/free-DOM/assets/images/caterpillar_face.png)
+[Caterpillar_Body](./topics/Final_Prototype/free-DOM/assets/images/caterpillar_body.png)
+[Visual_all_levels](./topics/Final_Prototype/free-DOM/assets/images/level_1_gameplay.png)
+[Gameplay_level_3](./topics/Final_Prototype/free-DOM/assets/images/level_3_ending.png)

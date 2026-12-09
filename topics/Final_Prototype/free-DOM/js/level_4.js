@@ -10,7 +10,7 @@
 "use strict";
 
 /** Text to display for the title and ending */
-let titleString = "free-Dom";
+let titleString = "free-DOM";
 let keptString = "You held on for too long.";
 let freeString = "You let go!";
 
