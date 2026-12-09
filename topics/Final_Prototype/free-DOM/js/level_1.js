@@ -27,6 +27,12 @@ let titleString = "free-Dom Demo";
 let endingString = "Game Over";
 let winString = "You Win!";
 
+//Background
+let groundImage;
+
+//Fonts
+let gameFonts;
+
 // The game starts with the title screen.
 let state = "title";
 
@@ -71,7 +77,7 @@ let rope = {
  * Creates the canvas, generates the initial obstacles,
  * and defines the default text settings.
  */
-function setup() {
+async function setup() {
   createCanvas(900, 500);
 
   // Create five obstacles using a loop instead of defining each obstacle individually.
@@ -96,6 +102,12 @@ function setup() {
     bodySegments.push(segments);
   }
 
+  groundImage = await loadImage("./assets/images/background_image.jpg");
+
+  gameFonts = await loadFont(
+    "./assets/fonts/Schoolbell/Schoolbell-Regular.ttf",
+  );
+
   //Text settings
   textSize(32);
   textAlign(CENTER, CENTER);
@@ -110,7 +122,9 @@ function createObstacle() {
   let obstacle = {
     // Colour
 
-    color: "#9932CC",
+    stroke: "#6e6971",
+    strokeWeight: 5,
+    color: "#565358",
 
     // Position
 
@@ -161,44 +175,45 @@ function draw() {
  */
 
 function titlePresentation() {
-  background("#D8BFD8");
+  background("#FFF8DC");
+  textFont(gameFonts);
 
   // The creature's initial position is used
   // to represent the start button.
 
   push();
-  fill(255);
+  fill("#BDB76B");
   noStroke();
   textSize(32);
   circle(65, 450, 80);
 
   // Start button text
-
-  fill("#D8BFD8");
+  fill("#FFF8DC");
   text("start", 65, 450 - 0);
   pop();
 
   // Title of the game
 
   push();
-  fill("#ffff");
-  text(titleString, width / 2, height / 2);
+  fill("#556B2F");
+  textSize(65);
+  text(titleString, width / 2, height / 2 - 90);
   pop();
 
   // Level number
 
   push();
-  fill(255);
-  textSize(20);
-  text("Level 1", width / 2, height / 2 + 40);
+  fill("#556B2F");
+  textSize(40);
+  text("Level 1", width / 2, height / 2 - 2);
   pop();
 
   // Instructions to help the player understand
   // their responsibility toward the creature.
 
   push();
-  fill("#ae3ab6");
-  textSize(16);
+  fill("#BDB76B");
+  textSize(20);
   text(
     "Your are responsible for a little creature.",
     width / 2,
@@ -219,7 +234,7 @@ function titlePresentation() {
  */
 
 function gameplay() {
-  background("#DDA0DD");
+  image(groundImage, 0, 0, 900, 500);
 
   // Connect the rope to the mouse while keeping
   // its position within the canvas.
@@ -444,7 +459,7 @@ function drawFace() {
 
 function drawRope() {
   push();
-  stroke("#FF00FF");
+  stroke("#F5E6B8");
   strokeWeight(2);
   line(creature.x, creature.y, rope.x, rope.y);
   pop();
@@ -457,9 +472,10 @@ function drawRope() {
 
 function drawObstacle(obstacle) {
   push();
+  stroke(obstacle.stroke);
+  strokeWeight(obstacle.strokeWeight);
   fill(obstacle.color);
-  noStroke();
-  rect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+  rect(obstacle.x, obstacle.y, obstacle.width, obstacle.height, 8);
   pop();
 }
 
@@ -476,7 +492,7 @@ function drawProgressBar() {
   // Background of the progress bar
 
   push();
-  fill("#6A5ACD");
+  fill("#DCE6BC");
   noStroke();
   rect(30, 45, 300, 15);
   pop();
@@ -484,7 +500,7 @@ function drawProgressBar() {
   // The filled part grows as the score increases.
 
   push();
-  fill("#483D8B");
+  fill("#556B2F");
   noStroke();
   rect(30, 45, 300 * progress, 15);
   pop();
@@ -497,7 +513,9 @@ function drawProgressBar() {
 
 function drawScore() {
   push();
-  fill(255);
+  fill("#008000");
+  stroke("#ffffff");
+  strokeWeight(2);
   textSize(15);
   textAlign(RIGHT, CENTER);
   text("Score: " + score, 870, 52.5);
@@ -533,9 +551,11 @@ function checkCollision(obstacle) {
  */
 
 function ending() {
-  background("#800080");
+  background("#CD5C5C");
   push();
-  fill("#ffff");
+  textFont(gameFonts);
+  textSize(100);
+  fill("#800000");
   text(endingString, width / 2, height / 2);
   pop();
 }
@@ -546,24 +566,27 @@ function ending() {
  */
 
 function win() {
-  background("#ff00ff");
+  background("#8FBC8B");
   push();
-  fill("#ffff");
+  fill("#556B2F");
+  textSize(100);
+  textFont(gameFonts);
   text(winString, width / 2, height / 2);
 
   // Button to represent access to Level 2.
 
   push();
-  fill(0);
+  fill("#FFF8DC");
   noStroke();
-  circle(450, 350, 100);
+  circle(450, 380, 100);
   pop();
 
   // Next level text
 
   push();
-  fill("#D8BFD8");
-  text("level 2", 450, 350);
+  fill("#556B2F");
+  textSize(32);
+  text("level 2", 450, 380);
   pop();
 }
 
