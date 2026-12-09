@@ -565,6 +565,7 @@ function win() {
   textSize(100);
   fill("#556B2F");
   text(winString, width / 2, height / 2 - 50);
+  pop();
 
   push();
   fill("#FFF8DC");
@@ -631,8 +632,7 @@ function mousePressed() {
     }
   } else if (state === "ending") {
     resetGame();
-  } else {
-    state = "win";
+  } else if (state === "win") {
     window.open("LEVEL_3.html");
   }
 }

@@ -227,7 +227,7 @@ function titlePresentation() {
   fill("#BDB76B");
   textSize(20);
   text(
-    "Your are responsible for a little creature.",
+    "You are responsible for a little creature.",
     width / 2,
     height / 2 + 90,
   );
@@ -639,6 +639,7 @@ function win() {
   fill("#556B2F");
   textSize(100);
   text(winString, width / 2, height / 2 - 50);
+  pop();
 
   // Button to represent access to Level 2.
 
@@ -714,10 +715,8 @@ function mousePressed() {
     // Allow the player to try again after losing.
 
     resetGame();
-  } else {
+  } else if (state === "win") {
     // Open the next level.
-
-    state = "win";
     window.open("LEVEL_2.html");
   }
 }

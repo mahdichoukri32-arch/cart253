@@ -166,7 +166,7 @@ function titlePresentation() {
   textSize(16);
   text("Your creature is no longer the same.", width / 2, height / 2 + 90);
   text(
-    "Hold down your mourse button to kept control, or release it to let the creature follow its own path.",
+    "Hold down your mouse button to kept control, or release it to let the creature follow its own path.",
     width / 2,
     height / 2 + 120,
   );
@@ -532,7 +532,7 @@ function mousePressed() {
       state = "gameplay";
     }
     // Allow another attempt after the excessive control ending.
-  } else if (state === "kept" || state === "win") {
+  } else if (state === "kept" || state === "free") {
     resetGame();
   }
 }
