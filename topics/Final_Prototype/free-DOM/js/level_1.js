@@ -27,10 +27,10 @@ let titleString = "free-Dom Demo";
 let endingString = "Game Over";
 let winString = "You Win!";
 
-//Background
+// Stores the background image representing the creature's natural environment
 let groundImage;
 
-//Fonts
+// Stores the custom font used for the game's screens.
 let gameFonts;
 
 // The game starts with the title screen.
@@ -40,11 +40,13 @@ let state = "title";
 
 let obstacles = [];
 
-//  An array to store the caterpillar body.
+// Stores the individual body segments of the caterpillar.
+// Each segment has its own position to allow flexible movement.
 
 let bodySegments = [];
 
-// The little creature that the player is responsible for.
+// Colour palette inspired by a caterpillar plush toy.
+// Each colour corresponds to a different body segment.
 
 let creature = {
   // Position
@@ -54,7 +56,9 @@ let creature = {
   //Colors
   colors: ["#8BA65E", "#D52D32", "#F4B0A5", "#F9DF85", "#A1B96E"],
 
-  // Dimensions
+  // Dimensions of the caterpillar's body.
+  // Spacing defines the target distance along the x-axis,
+  // while maxSpacing prevents the segments from moving too far apart.
 
   size: 40,
   segments: 5,
@@ -75,7 +79,8 @@ let rope = {
 
 /**
  * Creates the canvas, generates the initial obstacles,
- * and defines the default text settings.
+ * initializes the caterpillar's body segments,
+ * loads the visual assets, and defines the text settings.
  */
 async function setup() {
   createCanvas(900, 500);
@@ -91,7 +96,8 @@ async function setup() {
     obstacles.push(obstacle);
   }
 
-  // Create five circle by using a loop to represent the caterpillar body
+  // Initialize each body segment with its own position.
+  // The segments are initially placed behind the creature's head.
 
   for (let i = 0; i < creature.segments; i++) {
     let segments = {
@@ -102,7 +108,13 @@ async function setup() {
     bodySegments.push(segments);
   }
 
+  // Load the background image to create a natural environment
+  // for the caterpillar.
+
   groundImage = await loadImage("./assets/images/background_image.jpg");
+
+  // Load a handwritten font to reinforce the playful
+  // and childlike visual identity of the game.
 
   gameFonts = await loadFont(
     "./assets/fonts/Schoolbell/Schoolbell-Regular.ttf",
@@ -234,6 +246,8 @@ function titlePresentation() {
  */
 
 function gameplay() {
+  // Display the natural environment behind the game elements.
+
   image(groundImage, 0, 0, 900, 500);
 
   // Connect the rope to the mouse while keeping
@@ -257,7 +271,7 @@ function gameplay() {
     }
   }
 
-  // Display the creature and its connection to the player.
+  // // Display the rope, the caterpillar's animated body and its facial features.
 
   drawRope();
   drawCreature();
@@ -333,7 +347,11 @@ function moveObstacle(obstacle) {
 }
 
 /**
- * Draws the little creature as a circle.
+ * Draws the creature as a colourful caterpillar.
+ * Each body segment follows the previous one with a slight delay,
+ * creating a flexible and more organic movement.
+ * The distance between segments is limited to keep
+ * the caterpillar's body visually connected.
  */
 
 function drawCreature() {
@@ -341,10 +359,20 @@ function drawCreature() {
 
   noStroke();
 
+  // Connect the first body segment to the creature's position.
+  // This segment represents the head controlled by the player.
+
   bodySegments[0].x = creature.x;
   bodySegments[0].y = creature.y;
 
+  // Start from the second segment because the first one
+  // already follows the creature's position.
+
   for (let i = 1; i < bodySegments.length; i++) {
+    // Gradually move each segment toward the previous one.
+    // The interpolation creates a delay in the body's movement
+    // instead of making every segment move simultaneously.
+
     bodySegments[i].x = lerp(
       bodySegments[i].x,
       bodySegments[i - 1].x - creature.spacing,
@@ -353,6 +381,9 @@ function drawCreature() {
 
     bodySegments[i].y = lerp(bodySegments[i].y, bodySegments[i - 1].y, 0.2);
 
+    // Measure the distance between the current segment
+    // and the previous one.
+
     let distance = dist(
       bodySegments[i].x,
       bodySegments[i].y,
@@ -360,7 +391,13 @@ function drawCreature() {
       bodySegments[i - 1].y,
     );
 
+    // Prevent the body segments from separating too much
+    // when the creature moves quickly.
+
     if (distance > creature.maxSpacing) {
+      // Calculate how much the current segment needs to move
+      // toward the previous one to respect the maximum spacing.
+
       let correction = (distance - creature.maxSpacing) / distance;
       bodySegments[i].x = lerp(
         bodySegments[i].x,
@@ -376,18 +413,31 @@ function drawCreature() {
     }
   }
 
+  // Draw the body segments in reverse order so that
+  // the head appears in front of the rest of the body.
+
   for (let i = bodySegments.length - 1; i >= 0; i--) {
+    // Assign a different colour to each body segment.
+
     fill(creature.colors[i]);
 
     circle(
-      bodySegments[i].x, //Position x
-      bodySegments[i].y, //Position y
-      creature.size - i * 4, //Diameter
+      bodySegments[i].x, // Horizontal position
+      bodySegments[i].y, // Vertical position
+      creature.size - i * 4, // Gradually decrease the segment size
     );
   }
 
   pop();
 }
+
+/**
+ * Draws the caterpillar's facial features using simple shapes.
+ * All features are positioned relative to the creature's head
+ * so that the face follows its movements.
+ * The friendly expression encourages the player
+ * to develop an emotional connection with the creature.
+ */
 
 function drawFace() {
   push();
@@ -466,8 +516,9 @@ function drawRope() {
 }
 
 /**
- * Draws an obstacle using its colour, position,
- * and dimensions.
+ * Draws obstacles with rounded corners and a grey outline
+ * to suggest rocks within the creature's natural environment.
+ * Their original dimensions are preserved for collision detection.
  */
 
 function drawObstacle(obstacle) {
