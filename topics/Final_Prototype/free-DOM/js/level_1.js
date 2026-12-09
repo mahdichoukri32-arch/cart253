@@ -208,7 +208,7 @@ function titlePresentation() {
 
   push();
   fill("#556B2F");
-  textSize(65);
+  textSize(80);
   text(titleString, width / 2, height / 2 - 90);
   pop();
 
@@ -217,7 +217,7 @@ function titlePresentation() {
   push();
   fill("#556B2F");
   textSize(40);
-  text("Level 1", width / 2, height / 2 - 2);
+  text("Level 1", width / 2, height / 2 + 10);
   pop();
 
   // Instructions to help the player understand
@@ -603,8 +603,8 @@ function checkCollision(obstacle) {
 
 function ending() {
   background("#CD5C5C");
-  push();
   textFont(gameFonts);
+  push();
   textSize(100);
   fill("#800000");
   text(endingString, width / 2, height / 2 - 50);
@@ -634,10 +634,10 @@ function ending() {
 
 function win() {
   background("#8FBC8B");
+  textFont(gameFonts);
   push();
   fill("#556B2F");
   textSize(100);
-  textFont(gameFonts);
   text(winString, width / 2, height / 2 - 50);
 
   // Button to represent access to Level 2.

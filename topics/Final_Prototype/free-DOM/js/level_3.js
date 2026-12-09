@@ -18,7 +18,7 @@ let score = 0;
 let winTimer = 0;
 
 /** Text to display for the title and ending */
-let titleString = "free-Dom Demo";
+let titleString = "free-Dom";
 let endingString = "Game Over";
 let winString = "You Win!";
 
@@ -216,6 +216,7 @@ function gameplay() {
   // Display the natural environment behind the game elements.
 
   image(groundImage, 0, 0, 900, 500);
+
   // Keep the rope within the canvas boundaries.
 
   rope.x = constrain(mouseX, creature.size / 2, width - creature.size / 2);
