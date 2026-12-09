@@ -23,7 +23,7 @@
 let score = 0;
 
 // Text displayed on the different screens.
-let titleString = "free-Dom Demo";
+let titleString = "free-Dom";
 let endingString = "Game Over";
 let winString = "You Win!";
 
@@ -58,7 +58,7 @@ let creature = {
 
   // Dimensions of the caterpillar's body.
   // Spacing defines the target distance along the x-axis,
-  // while maxSpacing prevents the segments from moving too far apart.
+  // While maxSpacing prevents the segments from moving too far apart.
 
   size: 40,
   segments: 5,
@@ -132,7 +132,7 @@ async function setup() {
  */
 function createObstacle() {
   let obstacle = {
-    // Colour
+    // Colours and outline
 
     stroke: "#6e6971",
     strokeWeight: 5,
@@ -607,7 +607,23 @@ function ending() {
   textFont(gameFonts);
   textSize(100);
   fill("#800000");
-  text(endingString, width / 2, height / 2);
+  text(endingString, width / 2, height / 2 - 50);
+  pop();
+
+  // Button to restart the game.
+
+  push();
+  fill("#800000");
+  noStroke();
+  circle(450, 380, 100);
+  pop();
+
+  // Next level text
+
+  push();
+  fill("#CD5C5C");
+  textSize(25);
+  text("RESTART", 450, 380);
   pop();
 }
 
@@ -622,7 +638,7 @@ function win() {
   fill("#556B2F");
   textSize(100);
   textFont(gameFonts);
-  text(winString, width / 2, height / 2);
+  text(winString, width / 2, height / 2 - 50);
 
   // Button to represent access to Level 2.
 
