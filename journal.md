@@ -192,8 +192,6 @@ Finally, I would like to improve the visual design of the title, defeat, victory
 
 # 2026/12/08
 
-# 2026/12/08
-
 This week, I focused on finalizing the visual identity of my final project, _free-DOM_. As I explained in my previous journal entry, I wanted to establish the gameplay mechanics of the four levels before developing their visual appearance. My objective this week was to create an artistic environment that would support the original concept of my game and reinforce the relationship between the player and the creature.
 
 ### Visual inspiration and artistic development
